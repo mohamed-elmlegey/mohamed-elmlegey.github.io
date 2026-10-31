@@ -102,7 +102,7 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:13px;paddin
   <section id="formView">
     <p class="eyebrow" data-i="eyebrow">Client review</p>
     <h1 data-i="title">How was working with me?</h1>
-    <p class="lede" data-i="lede">Your honest opinion helps me improve and helps new clients decide. It takes about 2 minutes. Your rating and any problems you mention come only to me.</p>
+    <p class="lede" data-i="lede">Your honest opinion helps me improve and helps new clients decide. It takes about 2 minutes. Your answers about problems come only to me.</p>
 
     <form id="rv" novalidate>
       <input type="text" name="_honey" id="hp" tabindex="-1" autocomplete="off" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);opacity:0" aria-hidden="true">
@@ -134,14 +134,6 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:13px;paddin
 
       <fieldset>
         <legend data-i="sRate">Your rating</legend>
-        <div class="f"><span class="q" id="qStars"><span data-i="stars">Overall rating</span> <span class="req">*</span></span>
-          <div class="stars" id="stars" role="radiogroup" aria-labelledby="qStars">
-            <label><input type="radio" name="rating" value="1" aria-label="1"><svg><use href="#star"/></svg></label>
-            <label><input type="radio" name="rating" value="2" aria-label="2"><svg><use href="#star"/></svg></label>
-            <label><input type="radio" name="rating" value="3" aria-label="3"><svg><use href="#star"/></svg></label>
-            <label><input type="radio" name="rating" value="4" aria-label="4"><svg><use href="#star"/></svg></label>
-            <label><input type="radio" name="rating" value="5" aria-label="5"><svg><use href="#star"/></svg></label>
-          </div></div>
         <div class="f"><label for="sat" data-i="sat">How satisfied are you with the work so far?</label>
           <div class="range"><input id="sat" name="satisfaction" type="range" min="0" max="100" step="5" value="80"><output id="satOut" for="sat">80%</output></div></div>
         <div class="f"><span class="q" id="qRes" data-i="res">Compared with what you expected, the results were</span>
@@ -207,7 +199,7 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:13px;paddin
 (function(){
   var ENDPOINT='https://formsubmit.co/ajax/mohamedelmlegey10@gmail.com';
   var AR={eyebrow:'تقييم العميل',title:'كيف كانت تجربتك في العمل معي؟',
-    lede:'رأيك الصريح يساعدني على التطوير ويساعد العملاء الجدد على اتخاذ القرار. يستغرق دقيقتين تقريباً. تقييمك وأي مشكلة تذكرها تصلني أنا فقط.',
+    lede:'رأيك الصريح يساعدني على التطوير ويساعد العملاء الجدد على اتخاذ القرار. يستغرق دقيقتين تقريباً. وأي مشكلة تذكرها تصلني أنا فقط.',
     sAbout:'بياناتك',name:'الاسم',role:'المنصب',company:'الشركة / البراند',country:'الدولة',cQA:'قطر',cSA:'السعودية',cAE:'الإمارات',cKW:'الكويت',cEG:'مصر',cOG:'دولة خليجية أخرى',cOT:'أخرى',
     industry:'نوع النشاط',i1:'عيادة / طبي',i2:'مقاولات / تشطيبات',i3:'عقارات',i4:'تجارة إلكترونية',i5:'مطعم / كافيه / تجزئة',i6:'سياحة / ضيافة',i7:'تطبيق / SaaS',i8:'أخرى',
     since:'مدة التعامل',d1:'أقل من شهر',d2:'1 – 3 أشهر',d3:'3 – 6 أشهر',d4:'6 – 12 شهراً',d5:'أكثر من سنة',
@@ -237,13 +229,6 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:13px;paddin
   setLang(saved||((navigator.language||'').slice(0,2)==='ar'?'ar':'en'));
   document.getElementById('langBtn').addEventListener('click',function(){setLang(lang==='ar'?'en':'ar');});
 
-  var stars=[].slice.call(document.querySelectorAll('#stars label'));
-  function paint(n){stars.forEach(function(l,i){l.classList.toggle('on',i<n);});}
-  stars.forEach(function(l,i){
-    l.addEventListener('mouseenter',function(){paint(i+1);});
-    l.querySelector('input').addEventListener('change',function(){paint(i+1);});
-  });
-  document.getElementById('stars').addEventListener('mouseleave',function(){var c=document.querySelector('#stars input:checked');paint(c?+c.value:0);});
   var sat=document.getElementById('sat'),satOut=document.getElementById('satOut');
   sat.addEventListener('input',function(){satOut.textContent=sat.value+'%';});
 
@@ -252,7 +237,7 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:13px;paddin
   function collect(){
     var work=[].map.call(form.querySelectorAll('[name=work]:checked'),function(x){return x.value;}).join(', ');
     return {name:val('name'),role:val('role'),company:val('company'),country:val('country'),industry:val('industry'),working_together_for:val('since'),
-      working_on:work||'-',rating:(form.querySelector('[name=rating]:checked')||{}).value||'',satisfaction:sat.value+'%',
+      working_on:work||'-',satisfaction:sat.value+'%',
       results_vs_expectations:(form.querySelector('[name=results]:checked')||{}).value||'-',review:val('review')||'-',
       problems:val('problems')||'-',fully_satisfied_if_fixed:(form.querySelector('[name=fully_satisfied_if_fixed]:checked')||{}).value||'-',
       notes:val('notes')||'-',publish:(form.querySelector('[name=publish]:checked')||{}).value||'-',language:lang};
@@ -260,7 +245,7 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:13px;paddin
   function showErr(m){err.textContent=m;err.hidden=false;}
   function waFallback(d){
     var lines=['New client review','Name: '+d.name+(d.role?' ('+d.role+')':''),'Company: '+d.company,'Country: '+d.country,'Business: '+d.industry,'Working together: '+d.working_together_for,
-      'Working on: '+d.working_on,'Rating: '+d.rating+'/5','Satisfaction: '+d.satisfaction,'Results: '+d.results_vs_expectations,'Review: '+d.review,
+      'Working on: '+d.working_on,'Satisfaction: '+d.satisfaction,'Results: '+d.results_vs_expectations,'Review: '+d.review,
       'Problems: '+d.problems,'100% satisfied if fixed: '+d.fully_satisfied_if_fixed,'Notes: '+d.notes,'Publish: '+d.publish];
     document.getElementById('waLink').href='https://wa.me/201040666433?text='+encodeURIComponent(lines.join('\n'));
     document.getElementById('formView').hidden=true;document.getElementById('waView').hidden=false;window.scrollTo(0,0);
@@ -270,9 +255,8 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:13px;paddin
     if(document.getElementById('hp').value)return;
     var d=collect();
     if(!d.name||!d.company){showErr(t('errName'));return;}
-    if(!d.rating){showErr(t('errStars'));return;}
     btn.disabled=true;var label=btn.textContent;btn.textContent=t('sending');
-    var payload=Object.assign({_subject:'⭐ '+d.rating+'/5 review from '+d.name+' ('+d.company+')',_template:'table'},d);
+    var payload=Object.assign({_subject:'Review from '+d.name+' ('+d.company+') · '+d.satisfaction+' satisfied',_template:'table'},d);
     var done=false;
     var timer=setTimeout(function(){if(!done){done=true;btn.disabled=false;btn.textContent=label;waFallback(d);}},12000);
     fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(payload)})
