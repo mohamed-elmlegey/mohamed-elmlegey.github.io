@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#050907">
+<title>Rate MEGO</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Archivo:wdth,wght@62..125,300..900&family=JetBrains+Mono:wght@400;600&display=swap">
+
+<style>
+/* Layout: one calm column on the MEGO dark-green identity; grouped questions, public vs private answers clearly separated */
+:root{
+  --bg:#050907; --surface:#0b130e; --surface-2:#101b14; --line:#1c2c22;
+  --fg:#e8f1eb; --muted:#8fa597; --accent:#3dff80; --accent-ink:#03160a; --accent-dim:#1d6b3c; --warn:#ffb347;
+  --display:"Archivo","IBM Plex Sans Arabic","Arial Narrow",system-ui,sans-serif;
+  --body:"Archivo","IBM Plex Sans Arabic",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono","IBM Plex Sans Arabic",ui-monospace,Menlo,monospace;
+  color-scheme:dark;
+}
+:root[lang=ar]{--display:"IBM Plex Sans Arabic","Archivo",system-ui,sans-serif;--body:"IBM Plex Sans Arabic","Archivo",system-ui,sans-serif;--mono:"IBM Plex Sans Arabic","JetBrains Mono",monospace}
+:root[lang=ar] *{letter-spacing:0!important}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.6;margin:0}
+.wrap{max-width:760px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header{border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:14px;padding-block:14px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit}
+.logo svg{width:44px;height:26px}
+.logo b{font-weight:300;letter-spacing:.55em!important;font-size:15px;display:block;line-height:1;font-family:"Archivo",sans-serif}
+.logo small{display:block;font-size:8px;font-weight:600;letter-spacing:.28em!important;color:#2bb563;text-transform:uppercase;margin-top:5px;font-family:"Archivo",sans-serif}
+.lang{margin-inline-start:auto;all:unset;cursor:pointer;margin-inline-start:auto;border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:14px;font-weight:600}
+.lang:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+main{padding-block:44px 80px}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+h1{font-family:var(--display);font-weight:800;font-size:clamp(30px,5.5vw,46px);line-height:1.1;margin:10px 0 0;text-wrap:balance}
+.lede{color:var(--muted);margin-top:14px;max-width:60ch}
+form{display:grid;gap:22px;margin-top:34px}
+fieldset{border:1px solid var(--line);border-radius:8px;background:var(--surface);padding:clamp(18px,3vw,26px);margin:0;display:grid;gap:18px;min-width:0}
+legend{font-family:var(--display);font-weight:700;font-size:19px;padding:0 6px}
+.priv{border-color:color-mix(in srgb,var(--warn) 45%,var(--line))}
+.priv legend::after{content:attr(data-tag);font-family:var(--mono);font-size:11px;font-weight:600;color:var(--warn);border:1px solid color-mix(in srgb,var(--warn) 50%,transparent);border-radius:999px;padding:2px 8px;margin-inline-start:10px;vertical-align:middle}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.f{display:grid;gap:7px;min-width:0}
+.f>label,.q{font-size:14px;font-weight:600}
+.hint{font-size:13px;color:var(--muted);font-weight:400}
+input[type=text],input[type=email],select,textarea{font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:5px;padding:11px 12px;width:100%}
+textarea{resize:vertical;min-height:96px}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:1px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{position:relative;cursor:pointer}
+.chips input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.chips span{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:14px;color:var(--muted);background:var(--bg)}
+.chips input:checked+span{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:700}
+.chips input:focus-visible+span{outline:2px solid var(--accent);outline-offset:2px}
+.stars{display:flex;gap:6px;direction:ltr;justify-content:flex-start}
+:root[dir=rtl] .stars{justify-content:flex-end}
+.stars label{cursor:pointer;position:relative}
+.stars input{position:absolute;opacity:0;inset:0;margin:0}
+.stars svg{width:40px;height:40px;display:block}
+.stars path{fill:var(--line);transition:fill .12s}
+.stars label.on path{fill:var(--accent)}
+.stars input:focus-visible+svg{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+.range{display:flex;align-items:center;gap:14px}
+.range input{flex:1;accent-color:var(--accent)}
+.range output{font-family:var(--mono);font-weight:600;font-size:20px;color:var(--accent);min-width:3.5ch;text-align:end;font-variant-numeric:tabular-nums}
+.consent{display:grid;gap:10px}
+.consent label{display:flex;gap:10px;align-items:flex-start;font-size:15px;cursor:pointer}
+.consent input{accent-color:var(--accent);width:18px;height:18px;margin-top:3px;flex:none}
+.btn{all:unset;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:9px;background:var(--accent);color:var(--accent-ink);font-weight:700;border-radius:999px;padding:14px 26px;font-size:16px}
+.btn:focus-visible{outline:2px solid var(--fg);outline-offset:3px}
+.btn[disabled]{opacity:.6;cursor:progress}
+.btn.ghost{background:transparent;color:var(--fg);border:1px solid var(--line)}
+.actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.err{color:var(--warn);font-size:14px}
+.done{border:1px solid var(--accent-dim);border-radius:8px;background:var(--surface);padding:32px;margin-top:34px;display:grid;gap:12px}
+.done h2{font-family:var(--display);font-size:28px;margin:0}
+.done p{color:var(--muted);margin:0}
+.req{color:var(--accent)}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:13px;padding-block:22px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="mark" viewBox="0 0 580 340"><defs><linearGradient id="mg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f9a55"/><stop offset="1" stop-color="#11793f"/></linearGradient></defs><path d="M58 292 L172 52 L288 292" fill="none" stroke="url(#mg)" stroke-width="62" stroke-linecap="round" stroke-linejoin="round"/><path d="M288 292 L404 52 L520 292" fill="none" stroke="#f4f6f5" stroke-width="62" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="star" viewBox="0 0 24 24"><path d="M12 2.6l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.4l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></symbol>
+</svg>
+
+<header><div class="wrap">
+  <a class="logo" href="./" aria-label="MEGO portfolio"><svg viewBox="0 0 580 340" aria-hidden="true"><use href="#mark"/></svg><span><b>MEGO</b><small>Performance Marketing</small></span></a>
+  <button class="lang" id="langBtn" type="button">English</button>
+</div></header>
+
+<main class="wrap">
+  <section id="formView">
+    <p class="eyebrow" data-i="eyebrow">Client review</p>
+    <h1 data-i="title">How was working with me?</h1>
+    <p class="lede" data-i="lede">Your honest opinion helps me improve and helps new clients decide. It takes about 2 minutes. Your rating and any problems you mention come only to me.</p>
+
+    <form id="rv" novalidate>
+      <input type="text" name="_honey" id="hp" tabindex="-1" autocomplete="off" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);opacity:0" aria-hidden="true">
+
+      <fieldset>
+        <legend data-i="sAbout">About you</legend>
+        <div class="grid2">
+          <div class="f"><label for="name"><span data-i="name">Your name</span> <span class="req">*</span></label><input id="name" name="name" type="text" autocomplete="name" required></div>
+          <div class="f"><label for="role" data-i="role">Your role</label><input id="role" name="role" type="text" data-ph="phRole"></div>
+          <div class="f"><label for="company"><span data-i="company">Company / brand</span> <span class="req">*</span></label><input id="company" name="company" type="text" autocomplete="organization" required></div>
+          <div class="f"><label for="country" data-i="country">Country</label>
+            <select id="country" name="country"><option data-i="cQA">Qatar</option><option data-i="cSA">Saudi Arabia</option><option data-i="cAE">UAE</option><option data-i="cKW">Kuwait</option><option data-i="cEG">Egypt</option><option data-i="cOG">Other GCC</option><option data-i="cOT">Other</option></select></div>
+          <div class="f"><label for="industry" data-i="industry">Business type</label>
+            <select id="industry" name="industry"><option data-i="i1">Clinic / medical</option><option data-i="i2">Construction / finishing</option><option data-i="i3">Real estate</option><option data-i="i4">E-commerce</option><option data-i="i5">Restaurant / café / retail</option><option data-i="i6">Travel / hospitality</option><option data-i="i7">App / SaaS</option><option data-i="i8">Other</option></select></div>
+          <div class="f"><label for="since" data-i="since">Working together for</label>
+            <select id="since" name="since"><option data-i="d1">Less than 1 month</option><option data-i="d2">1 – 3 months</option><option data-i="d3">3 – 6 months</option><option data-i="d4">6 – 12 months</option><option data-i="d5">More than a year</option></select></div>
+        </div>
+        <div class="f"><span class="q" id="qWork" data-i="work">What are we working on together?</span>
+          <div class="chips" role="group" aria-labelledby="qWork">
+            <label><input type="checkbox" name="work" value="Meta Ads"><span>Meta Ads</span></label>
+            <label><input type="checkbox" name="work" value="TikTok Ads"><span>TikTok Ads</span></label>
+            <label><input type="checkbox" name="work" value="Snapchat Ads"><span>Snapchat Ads</span></label>
+            <label><input type="checkbox" name="work" value="Google Ads"><span>Google Ads</span></label>
+            <label><input type="checkbox" name="work" value="Strategy / plan"><span data-i="w1">Strategy / plan</span></label>
+            <label><input type="checkbox" name="work" value="Content & creatives"><span data-i="w2">Content &amp; creatives</span></label>
+            <label><input type="checkbox" name="work" value="Tracking & funnel"><span data-i="w3">Tracking &amp; funnel</span></label>
+          </div></div>
+      </fieldset>
+
+      <fieldset>
+        <legend data-i="sRate">Your rating</legend>
+        <div class="f"><span class="q" id="qStars"><span data-i="stars">Overall rating</span> <span class="req">*</span></span>
+          <div class="stars" id="stars" role="radiogroup" aria-labelledby="qStars">
+            <label><input type="radio" name="rating" value="1" aria-label="1"><svg><use href="#star"/></svg></label>
+            <label><input type="radio" name="rating" value="2" aria-label="2"><svg><use href="#star"/></svg></label>
+            <label><input type="radio" name="rating" value="3" aria-label="3"><svg><use href="#star"/></svg></label>
+            <label><input type="radio" name="rating" value="4" aria-label="4"><svg><use href="#star"/></svg></label>
+            <label><input type="radio" name="rating" value="5" aria-label="5"><svg><use href="#star"/></svg></label>
+          </div></div>
+        <div class="f"><label for="sat" data-i="sat">How satisfied are you with the work so far?</label>
+          <div class="range"><input id="sat" name="satisfaction" type="range" min="0" max="100" step="5" value="80"><output id="satOut" for="sat">80%</output></div></div>
+        <div class="f"><span class="q" id="qRes" data-i="res">Compared with what you expected, the results were</span>
+          <div class="chips" role="radiogroup" aria-labelledby="qRes">
+            <label><input type="radio" name="results" value="Below expectations"><span data-i="r1">Below expectations</span></label>
+            <label><input type="radio" name="results" value="As expected"><span data-i="r2">As expected</span></label>
+            <label><input type="radio" name="results" value="Better than expected"><span data-i="r3">Better than expected</span></label>
+          </div></div>
+        <div class="f"><label for="quote" data-i="quote">Your review in a few sentences</label>
+          <span class="hint" data-i="quoteHint">This is the part that can appear on my website, if you allow it below.</span>
+          <textarea id="quote" name="review" rows="4"></textarea></div>
+      </fieldset>
+
+      <fieldset class="priv">
+        <legend data-i="sPriv" data-tag="Private">Problems &amp; improvements</legend>
+        <div class="f"><label for="issues" data-i="issues">Is anything not working well, or is there a problem you've noticed?</label>
+          <span class="hint" data-i="issuesHint">Be direct. This never appears on the website; it comes only to me so I can fix it.</span>
+          <textarea id="issues" name="problems" rows="4"></textarea></div>
+        <div class="f"><span class="q" id="qFix" data-i="fix">If I solve these problems, would you be 100% satisfied with the work?</span>
+          <div class="chips" role="radiogroup" aria-labelledby="qFix">
+            <label><input type="radio" name="fully_satisfied_if_fixed" value="Yes, 100%"><span data-i="f1">Yes, 100%</span></label>
+            <label><input type="radio" name="fully_satisfied_if_fixed" value="Mostly"><span data-i="f2">Mostly</span></label>
+            <label><input type="radio" name="fully_satisfied_if_fixed" value="Not yet"><span data-i="f3">Not yet, there's more</span></label>
+            <label><input type="radio" name="fully_satisfied_if_fixed" value="No problems"><span data-i="f4">I have no problems</span></label>
+          </div></div>
+        <div class="f"><label for="more" data-i="more">Anything else I should know?</label><textarea id="more" name="notes" rows="3"></textarea></div>
+      </fieldset>
+
+      <fieldset>
+        <legend data-i="sPub">Publishing</legend>
+        <div class="consent" role="radiogroup" aria-label="Publishing">
+          <label><input type="radio" name="publish" value="Yes, with my name and company" checked><span data-i="p1">You can publish my review with my name and company</span></label>
+          <label><input type="radio" name="publish" value="Yes, anonymously"><span data-i="p2">Publish it without my name (business type and country only)</span></label>
+          <label><input type="radio" name="publish" value="No, keep private"><span data-i="p3">Don't publish it, keep it between us</span></label>
+        </div>
+      </fieldset>
+
+      <div class="actions">
+        <button class="btn" id="send" type="submit" data-i="send">Send my review</button>
+        <span class="err" id="err" role="alert" hidden></span>
+      </div>
+    </form>
+  </section>
+
+  <section id="doneView" class="done" hidden>
+    <p class="eyebrow" data-i="thanksEyebrow">Received</p>
+    <h2 data-i="thanks">Thank you, your review was sent.</h2>
+    <p data-i="thanksP">I read every answer myself. If you mentioned a problem, I'll get back to you about it.</p>
+    <div class="actions"><a class="btn ghost" href="./" data-i="back">See my portfolio</a></div>
+  </section>
+
+  <section id="waView" class="done" hidden>
+    <p class="eyebrow" data-i="waEyebrow">One more step</p>
+    <h2 data-i="waTitle">Send your review on WhatsApp</h2>
+    <p data-i="waP">The form couldn't send from here. Tap the button and WhatsApp opens with all your answers already written.</p>
+    <div class="actions"><a class="btn" id="waLink" href="https://wa.me/201040666433" target="_blank" rel="noopener" data-i="waBtn">Open WhatsApp</a></div>
+  </section>
+</main>
+
+<footer><div class="wrap">© 2026 Mohamed Elmlegey · MEGO Performance Marketing</div></footer>
+
+<script>
+(function(){
+  var ENDPOINT='https://formsubmit.co/ajax/mohamedelmlegey10@gmail.com';
+  var AR={eyebrow:'تقييم العميل',title:'كيف كانت تجربتك في العمل معي؟',
+    lede:'رأيك الصريح يساعدني على التطوير ويساعد العملاء الجدد على اتخاذ القرار. يستغرق دقيقتين تقريباً. تقييمك وأي مشكلة تذكرها تصلني أنا فقط.',
+    sAbout:'بياناتك',name:'الاسم',role:'المنصب',company:'الشركة / البراند',country:'الدولة',cQA:'قطر',cSA:'السعودية',cAE:'الإمارات',cKW:'الكويت',cEG:'مصر',cOG:'دولة خليجية أخرى',cOT:'أخرى',
+    industry:'نوع النشاط',i1:'عيادة / طبي',i2:'مقاولات / تشطيبات',i3:'عقارات',i4:'تجارة إلكترونية',i5:'مطعم / كافيه / تجزئة',i6:'سياحة / ضيافة',i7:'تطبيق / SaaS',i8:'أخرى',
+    since:'مدة التعامل',d1:'أقل من شهر',d2:'1 – 3 أشهر',d3:'3 – 6 أشهر',d4:'6 – 12 شهراً',d5:'أكثر من سنة',
+    work:'ما الذي نعمل عليه معاً؟',w1:'استراتيجية / خطة',w2:'محتوى وتصاميم',w3:'تتبع ومسار تحويل',
+    sRate:'تقييمك',stars:'التقييم العام',sat:'ما مدى رضاك عن العمل حتى الآن؟',res:'مقارنةً بتوقعاتك، كانت النتائج',r1:'أقل من المتوقع',r2:'كما توقعت',r3:'أفضل من المتوقع',
+    quote:'رأيك في بضع جمل',quoteHint:'هذا الجزء يمكن أن يظهر على موقعي إذا سمحت بذلك في الأسفل.',
+    sPriv:'المشاكل والتحسينات',issues:'هل هناك شيء لا يعمل جيداً أو مشكلة لاحظتها؟',issuesHint:'تحدث بصراحة. هذا لا يظهر على الموقع أبداً، ويصلني أنا فقط لأحله.',
+    fix:'إذا حللت هذه المشاكل، هل ستكون راضياً 100% عن العمل؟',f1:'نعم، 100%',f2:'غالباً',f3:'ليس بعد، هناك المزيد',f4:'لا توجد لدي مشاكل',more:'هل هناك أي شيء آخر يجب أن أعرفه؟',
+    sPub:'النشر',p1:'يمكنك نشر رأيي باسمي واسم شركتي',p2:'انشره بدون اسمي (نوع النشاط والدولة فقط)',p3:'لا تنشره، يبقى بيننا',
+    send:'أرسل التقييم',thanksEyebrow:'تم الاستلام',thanks:'شكراً لك، تم إرسال تقييمك.',thanksP:'أقرأ كل إجابة بنفسي. إذا ذكرت مشكلة، سأتواصل معك بخصوصها.',back:'شاهد البورتفوليو',
+    waEyebrow:'خطوة أخيرة',waTitle:'أرسل تقييمك على واتساب',waP:'لم يتمكن النموذج من الإرسال من هنا. اضغط الزر وسيفتح واتساب وإجاباتك مكتوبة بالكامل.',waBtn:'افتح واتساب',
+    phRole:'مثال: المدير التنفيذي',tag:'خاص',errName:'من فضلك اكتب اسمك واسم الشركة.',errStars:'من فضلك اختر التقييم بالنجوم.',errSend:'لم يتم الإرسال. حاول مرة أخرى.',sending:'جارٍ الإرسال…'};
+  var EN={phRole:'e.g. CEO, Marketing manager',tag:'Private',errName:'Please add your name and company.',errStars:'Please choose a star rating.',errSend:"It didn't send. Please try again.",sending:'Sending…'};
+  var orig={};
+  [].forEach.call(document.querySelectorAll('[data-i]'),function(e){orig[e.dataset.i]=e.textContent;});
+  var lang='en';
+  function t(k){return lang==='ar'?(AR[k]||orig[k]||EN[k]):(orig[k]||EN[k]);}
+  function setLang(l){
+    lang=l;document.documentElement.lang=l;document.documentElement.dir=l==='ar'?'rtl':'ltr';
+    [].forEach.call(document.querySelectorAll('[data-i]'),function(e){var k=e.dataset.i;e.textContent=l==='ar'?(AR[k]||orig[k]):orig[k];});
+    [].forEach.call(document.querySelectorAll('[data-ph]'),function(e){e.placeholder=t(e.dataset.ph);});
+    document.querySelector('.priv legend').dataset.tag=t('tag');
+    document.getElementById('langBtn').textContent=l==='ar'?'English':'العربية';
+    try{localStorage.setItem('mego-lang',l);}catch(e){}
+  }
+  var saved=null;try{saved=localStorage.getItem('mego-lang');}catch(e){}
+  setLang(saved||((navigator.language||'').slice(0,2)==='ar'?'ar':'en'));
+  document.getElementById('langBtn').addEventListener('click',function(){setLang(lang==='ar'?'en':'ar');});
+
+  var stars=[].slice.call(document.querySelectorAll('#stars label'));
+  function paint(n){stars.forEach(function(l,i){l.classList.toggle('on',i<n);});}
+  stars.forEach(function(l,i){
+    l.addEventListener('mouseenter',function(){paint(i+1);});
+    l.querySelector('input').addEventListener('change',function(){paint(i+1);});
+  });
+  document.getElementById('stars').addEventListener('mouseleave',function(){var c=document.querySelector('#stars input:checked');paint(c?+c.value:0);});
+  var sat=document.getElementById('sat'),satOut=document.getElementById('satOut');
+  sat.addEventListener('input',function(){satOut.textContent=sat.value+'%';});
+
+  var form=document.getElementById('rv'),err=document.getElementById('err'),btn=document.getElementById('send');
+  function val(n){var e=form.querySelector('[name="'+n+'"]:checked')||form.querySelector('[name="'+n+'"]');return e?(e.value||'').trim():'';}
+  function collect(){
+    var work=[].map.call(form.querySelectorAll('[name=work]:checked'),function(x){return x.value;}).join(', ');
+    return {name:val('name'),role:val('role'),company:val('company'),country:val('country'),industry:val('industry'),working_together_for:val('since'),
+      working_on:work||'-',rating:(form.querySelector('[name=rating]:checked')||{}).value||'',satisfaction:sat.value+'%',
+      results_vs_expectations:(form.querySelector('[name=results]:checked')||{}).value||'-',review:val('review')||'-',
+      problems:val('problems')||'-',fully_satisfied_if_fixed:(form.querySelector('[name=fully_satisfied_if_fixed]:checked')||{}).value||'-',
+      notes:val('notes')||'-',publish:(form.querySelector('[name=publish]:checked')||{}).value||'-',language:lang};
+  }
+  function showErr(m){err.textContent=m;err.hidden=false;}
+  function waFallback(d){
+    var lines=['New client review','Name: '+d.name+(d.role?' ('+d.role+')':''),'Company: '+d.company,'Country: '+d.country,'Business: '+d.industry,'Working together: '+d.working_together_for,
+      'Working on: '+d.working_on,'Rating: '+d.rating+'/5','Satisfaction: '+d.satisfaction,'Results: '+d.results_vs_expectations,'Review: '+d.review,
+      'Problems: '+d.problems,'100% satisfied if fixed: '+d.fully_satisfied_if_fixed,'Notes: '+d.notes,'Publish: '+d.publish];
+    document.getElementById('waLink').href='https://wa.me/201040666433?text='+encodeURIComponent(lines.join('\n'));
+    document.getElementById('formView').hidden=true;document.getElementById('waView').hidden=false;window.scrollTo(0,0);
+  }
+  form.addEventListener('submit',function(e){
+    e.preventDefault();err.hidden=true;
+    if(document.getElementById('hp').value)return;
+    var d=collect();
+    if(!d.name||!d.company){showErr(t('errName'));return;}
+    if(!d.rating){showErr(t('errStars'));return;}
+    btn.disabled=true;var label=btn.textContent;btn.textContent=t('sending');
+    var payload=Object.assign({_subject:'⭐ '+d.rating+'/5 review from '+d.name+' ('+d.company+')',_template:'table'},d);
+    var done=false;
+    var timer=setTimeout(function(){if(!done){done=true;btn.disabled=false;btn.textContent=label;waFallback(d);}},12000);
+    fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(payload)})
+      .then(function(r){return r.json().catch(function(){return {};}).then(function(j){return {ok:r.ok,j:j};});})
+      .then(function(res){if(done)return;done=true;clearTimeout(timer);btn.disabled=false;btn.textContent=label;
+        if(res.ok&&(res.j.success===true||res.j.success==='true')){document.getElementById('formView').hidden=true;document.getElementById('doneView').hidden=false;window.scrollTo(0,0);}
+        else waFallback(d);})
+      .catch(function(){if(done)return;done=true;clearTimeout(timer);btn.disabled=false;btn.textContent=label;waFallback(d);});
+  });
+})();
+</script>
+
+</body>
+</html>
