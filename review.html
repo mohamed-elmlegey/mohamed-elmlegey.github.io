@@ -84,6 +84,23 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-
 footer{border-top:1px solid var(--line);color:var(--muted);font-size:13px;padding-block:22px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1691649426308095');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1691649426308095&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
 </head>
 <body>
 
@@ -269,5 +286,14 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:13px;paddin
 })();
 </script>
 
+<script>
+/* Meta Pixel events */
+(function(){
+  function t(ev,p){try{if(window.fbq)fbq('track',ev,p||{});}catch(e){}}
+  var sent=false;
+  ['doneView','waView'].forEach(function(id){var el=document.getElementById(id);if(!el)return;
+    new MutationObserver(function(){if(!el.hidden&&!sent){sent=true;t('SubmitApplication',{content_name:'Client review'});}}).observe(el,{attributes:true,attributeFilter:['hidden']});});
+})();
+</script>
 </body>
 </html>

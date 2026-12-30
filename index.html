@@ -288,6 +288,23 @@ dialog figcaption{display:flex;justify-content:space-between;gap:12px;font-famil
 dialog button{all:unset;cursor:pointer;color:var(--accent);font-family:var(--mono)}
 </style>
 <style>html,body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1691649426308095');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1691649426308095&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
 </head>
 <body>
 
@@ -610,5 +627,21 @@ dialog button{all:unset;cursor:pointer;color:var(--accent);font-family:var(--mon
 })();
 </script>
 
+<script>
+/* Meta Pixel events */
+(function(){
+  function t(ev,p){try{if(window.fbq)fbq('track',ev,p||{});}catch(e){}}
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[href*="wa.me"]');if(!a)return;
+    if(a.id==='b-send'){var biz=document.getElementById('b-biz'),c=document.getElementById('b-country'),bg=document.getElementById('b-budget');
+      t('Lead',{content_name:'WhatsApp brief',content_category:biz?biz.value:'',market:c?c.value:'',budget:bg?bg.value:''});}
+    else t('Contact',{content_name:(a.textContent||'WhatsApp').trim().slice(0,60)});
+  },true);
+  if('IntersectionObserver' in window){
+    var seen={};var io=new IntersectionObserver(function(es){es.forEach(function(x){var id=x.target.id;if(x.isIntersecting&&!seen[id]){seen[id]=1;t('ViewContent',{content_name:id==='plans'?'Marketing plans':'Case studies'});io.unobserve(x.target);}});},{threshold:0.15});
+    ['industries','plans'].forEach(function(id){var el=document.getElementById(id);if(el)io.observe(el);});
+  }
+})();
+</script>
 </body>
 </html>
